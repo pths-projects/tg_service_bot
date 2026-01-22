@@ -1,17 +1,10 @@
 import asyncio
-import logging
 import os
 from dotenv import load_dotenv
-from aiogram import Bot, Dispatcher, types
-from aiogram.filters import Command
-from aiogram.types import Message
+from aiogram import Bot, Dispatcher
 load_dotenv()
 
 BOT_TOKEN=os.getenv("BOT_TOKEN")
-
-logging.basicConfig(level=logging.INFO)
-
-logger=logging.getLogger(__name__)
 
 bot=Bot(token=BOT_TOKEN)
 
