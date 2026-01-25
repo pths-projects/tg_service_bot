@@ -1,5 +1,5 @@
 # Цели
-.PHONY: format lint test typecheck all
+.PHONY: format lint test all
 
 # Директория с исходным кодом
 args ?=
@@ -11,7 +11,7 @@ UV_RUN = uv run
 format: isort-format ruff-format
 
 # Линтинг кода
-lint: isort-check ruff-lint
+lint: isort-check ruff-lint typecheck
 
 # Тестирование
 test:
@@ -26,6 +26,10 @@ ruff-lint:
 isort-check:
 	$(UV_RUN) isort --check-only --diff $(ALL_DIR)
 
+# Проверка типов
+typecheck:
+	$(UV_RUN) mypy --show-error-codes $(SRC_DIR)
+
 # Форматирование импортов
 isort-format:
 	$(UV_RUN) isort $(ALL_DIR)
@@ -35,10 +39,6 @@ ruff-format:
 	$(UV_RUN) ruff format $(ALL_DIR)
 	$(UV_RUN) ruff check $(ALL_DIR) --fix
 
-# Проверка типов
-typecheck:
-	$(UV_RUN) mypy --show-error-codes $(SRC_DIR)
-
 # Полная проверка
-all: format lint typecheck test
+all: format lint test
 
