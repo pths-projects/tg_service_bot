@@ -1,15 +1,11 @@
 import asyncio
-import os
 
 from aiogram import Bot, Dispatcher
 from aiogram.types import Message
-from dotenv import load_dotenv
 
-load_dotenv()
+from bot.settings import app_settings
 
-BOT_TOKEN = os.getenv("BOT_TOKEN", "default")
-
-bot = Bot(token=BOT_TOKEN)
+bot = Bot(token=app_settings.telegram_token)
 
 dp = Dispatcher()
 
