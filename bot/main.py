@@ -1,15 +1,14 @@
 import asyncio
-import os
+import logging
 
 from aiogram import Bot, Dispatcher
 from aiogram.types import Message
-from dotenv import load_dotenv
 
-load_dotenv()
+from bot.settings import app_settings
 
-BOT_TOKEN = os.getenv("BOT_TOKEN", "default")
+logger = logging.getLogger("bot.main")
 
-bot = Bot(token=BOT_TOKEN)
+bot = Bot(token=app_settings.telegram_token)
 
 dp = Dispatcher()
 
@@ -21,8 +20,12 @@ async def echo(message: Message) -> None:
 
 
 async def main() -> None:
+    logger.debug("Starting bot")
     await dp.start_polling(bot)
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    try:
+        asyncio.run(main())
+    except Exception as err:
+        logger.exception("Bot stopped due to an error: %s", err)
