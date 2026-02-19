@@ -1,0 +1,74 @@
+[project]
+name = "tg-service-bot"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13.0"
+dependencies = [
+    "aiogram==3.13.0",
+    "isort>=7.0.0",
+    "mypy>=1.19.1",
+    "pydantic>=2.8.2",
+    "pydantic-settings>=2.12.0",
+    "pytest==7.4.3",
+    "pytest-asyncio==0.21.1",
+    "pytest-cov>=7.0.0",
+    "pytest-mock>=3.15.1",
+    "python-dotenv==1.0.0",
+    "ruff>=0.14.14",
+]
+
+[dependency-groups]
+dev = [
+    "pytest-xdist>=3.8.0",
+]
+
+[tool.ruff]
+# Уровень логгирования по умолчанию
+line-length = 88
+
+# Настройки линтинга
+[tool.ruff.lint]
+# Выбор правил
+select = [
+  "E",   # Pycodestyle errors
+  "W",   # Pycodestyle warnings
+  "F",   # Pyflakes
+  "I",   # isort
+  "UP",  # YASI
+]
+ignore = []
+
+# Дополнительные правила
+extend-select = ["ANN", "PT", "RUF100"]  # Аннотации типов, тесты, стилистические правила
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]  # игнорировать неиспользуемые импорты в __init__.py
+"tests/*" = ["ANN001", "ANN201"]
+
+# Форматирование
+[tool.ruff.format]
+docstring-code-format = true
+
+# Проверка типов
+[tool.mypy]
+strict = true
+check_untyped_defs = true
+disallow_untyped_decorators = true
+show_error_codes = true
+
+[[tool.mypy.overrides]]
+module = "tests.*"
+disallow_untyped_defs = false
+
+[tool.isort]
+profile = "black"
+line_length = 88
+known_first_party = "bot"
+
+[tool.pyright]
+ignore = ["**/tests/**"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+pythonpath = ["."]

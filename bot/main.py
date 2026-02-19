@@ -2,30 +2,29 @@ import asyncio
 import logging
 
 from aiogram import Bot, Dispatcher
-
-from bot.config import BOT_TOKEN
 from bot.handlers.echo import echo_router
+from bot.settings import app_settings
 
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s - %(levelname)s - %(name)s - %(message)s",
-)
+logger = logging.getLogger("bot.main")
 
 
-async def main():
-    bot = Bot(token=BOT_TOKEN)
+async def main() -> None:
+    bot = Bot(token=app_settings.telegram_token)
     dp = Dispatcher()
 
     dp.include_router(echo_router)
 
-    logging.info("Bot started")
+    logger.info("Bot started")
 
     try:
         await dp.start_polling(bot)
     finally:
         await bot.session.close()
-        logging.info("Bot stopped")
+        logger.info("Bot stopped")
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    try:
+        asyncio.run(main())
+    except Exception as err:
+        logger.exception("Bot stopped due to an error: %s", err)
