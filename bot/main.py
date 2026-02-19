@@ -1,22 +1,31 @@
 import asyncio
-import os
-from dotenv import load_dotenv
+import logging
+
 from aiogram import Bot, Dispatcher
-load_dotenv()
 
-BOT_TOKEN=os.getenv("BOT_TOKEN")
+from bot.config import BOT_TOKEN
+from bot.handlers.echo import echo_router
 
-bot=Bot(token=BOT_TOKEN)
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s - %(levelname)s - %(name)s - %(message)s",
+)
 
-dp=Dispatcher()
-
-@dp.message()
-
-async def echo(message):
-    await message.answer(message.text)
 
 async def main():
-    await dp.start_polling(bot)
+    bot = Bot(token=BOT_TOKEN)
+    dp = Dispatcher()
 
-if __name__=="__main__":
+    dp.include_router(echo_router)
+
+    logging.info("Bot started")
+
+    try:
+        await dp.start_polling(bot)
+    finally:
+        await bot.session.close()
+        logging.info("Bot stopped")
+
+
+if __name__ == "__main__":
     asyncio.run(main())
