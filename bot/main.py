@@ -2,6 +2,7 @@ import asyncio
 import logging
 
 from aiogram import Bot, Dispatcher
+
 from bot.handlers.echo import echo_router
 from bot.settings import app_settings
 

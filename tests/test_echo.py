@@ -1,6 +1,7 @@
 import pytest
 from aiogram import Dispatcher
-from aiogram.types import Message, Chat, User
+from aiogram.types import Chat, Message, User
+
 from bot.handlers.echo import echo_router
 
 
